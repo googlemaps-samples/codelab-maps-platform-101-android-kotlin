@@ -1,20 +1,28 @@
 plugins {
     id 'com.android.application'
     id 'kotlin-android'
-    id 'kotlin-android-extensions'
 
     // Add secrets-gradle-plugin here
     id 'com.google.android.libraries.mapsplatform.secrets-gradle-plugin'
 }
 
 android {
-    compileSdk 32
-    buildToolsVersion "29.0.3"
+    namespace = "com.google.codelabs.buildyourfirstmap"
 
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+
+    compileSdk 36
+    
     defaultConfig {
         applicationId "com.google.codelabs.buildyourfirstmap"
-        minSdk 21
-        targetSdk 32
+        minSdk 24
+        targetSdk 36
         versionCode 1
         versionName "1.0"
 
@@ -33,13 +41,13 @@ android {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-    implementation 'androidx.appcompat:appcompat:1.4.1'
-    implementation 'androidx.core:core-ktx:1.7.0'
-    implementation 'com.google.code.gson:gson:2.8.6'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core-ktx:1.18.0'
+    implementation 'com.google.code.gson:gson:2.14.0'
 
     // Dependency to include Maps SDK for Android
-    implementation 'com.google.android.gms:play-services-maps:18.0.2'
-    implementation 'com.google.maps.android:android-maps-utils:2.2.0'
+    implementation 'com.google.android.gms:play-services-maps:20.0.0'
+    implementation 'com.google.maps.android:android-maps-utils:4.5.2'
 
     testImplementation 'junit:junit:4.13.2'
 }
