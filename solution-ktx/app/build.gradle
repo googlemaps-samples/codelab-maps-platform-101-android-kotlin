@@ -1,20 +1,22 @@
 plugins {
     id 'com.android.application'
-    id 'kotlin-android'
-    id 'kotlin-android-extensions'
 
     // Add secrets-gradle-plugin here
     id 'com.google.android.libraries.mapsplatform.secrets-gradle-plugin'
 }
 
 android {
-    compileSdk 32
-    buildToolsVersion "29.0.3"
+    namespace = "com.google.codelabs.buildyourfirstmap"
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId "com.google.codelabs.buildyourfirstmap"
-        minSdk 21
-        targetSdk 32
+        minSdk 24
+        targetSdk 37
         versionCode 1
         versionName "1.0"
 
@@ -35,24 +37,20 @@ dependencies {
     // [START_EXCLUDE]
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-    implementation 'androidx.appcompat:appcompat:1.4.1'
-    implementation 'androidx.core:core-ktx:1.7.0'
-    implementation 'com.google.code.gson:gson:2.8.6'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'androidx.core:core-ktx:1.20.0'
+    implementation 'com.google.code.gson:gson:2.15.0'
     testImplementation 'junit:junit:4.13.2'
 
     // Dependency to include Maps SDK for Android
-    implementation 'com.google.android.gms:play-services-maps:18.0.2'
-    implementation 'com.google.maps.android:android-maps-utils:2.2.0'
+    implementation 'com.google.android.gms:play-services-maps:20.1.0'
     // [END_EXCLUDE]
 
-    // Maps SDK for Android KTX Library
-    implementation 'com.google.maps.android:maps-ktx:3.3.0'
-
-    // Maps SDK for Android Utility Library KTX Library
-    implementation 'com.google.maps.android:maps-utils-ktx:3.0.0'
+    // Maps SDK for Android Utility Library (includes Maps and Maps Utils KTX extensions)
+    implementation 'com.google.maps.android:android-maps-utils:8.1.0'
 
     // Lifecycle Runtime KTX Library
-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.4.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.11.1'
 }
 // [END maps_android_add_map_codelab_ktx_dependency]
 

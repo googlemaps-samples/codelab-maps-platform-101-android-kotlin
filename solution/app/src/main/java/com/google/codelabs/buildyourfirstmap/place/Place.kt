@@ -23,12 +23,15 @@ data class Place(
     val address: String,
     val rating: Float
 ) : ClusterItem {
-    override fun getPosition(): LatLng =
-        latLng
+    override val position: LatLng
+        get() = latLng
 
-    override fun getTitle(): String =
-        name
+    override val title: String
+        get() = name
 
-    override fun getSnippet(): String =
-        address
+    override val snippet: String
+        get() = address
+
+    override val zIndex: Float
+        get() = 0f
 }
