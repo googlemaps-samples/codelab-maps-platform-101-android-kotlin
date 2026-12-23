@@ -89,14 +89,14 @@ class MainActivity : AppCompatActivity() {
 
         // When the camera starts moving, change the alpha value of the marker to translucent
         googleMap.setOnCameraMoveStartedListener {
-            clusterManager.markerCollection.markers.forEach { it.alpha = 0.3f }
-            clusterManager.clusterMarkerCollection.markers.forEach { it.alpha = 0.3f }
+            clusterManager.markerCollection.getMarkers().forEach { it.alpha = 0.3f }
+            clusterManager.clusterMarkerCollection.getMarkers().forEach { it.alpha = 0.3f }
         }
 
         googleMap.setOnCameraIdleListener {
             // When the camera stops moving, change the alpha value back to opaque
-            clusterManager.markerCollection.markers.forEach { it.alpha = 1.0f }
-            clusterManager.clusterMarkerCollection.markers.forEach { it.alpha = 1.0f }
+            clusterManager.markerCollection.getMarkers().forEach { it.alpha = 1.0f }
+            clusterManager.clusterMarkerCollection.getMarkers().forEach { it.alpha = 1.0f }
 
             // Call clusterManager.onCameraIdle() when the camera stops moving so that re-clustering
             // can be performed when the camera stops moving
